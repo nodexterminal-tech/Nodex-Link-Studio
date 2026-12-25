@@ -34,7 +34,7 @@ export function Sidebar({ collapsed = false, onToggle }: SidebarProps) {
   return (
     <aside className={`fixed inset-y-0 left-0 z-40 w-64 bg-sidebar border-r border-border transition-all duration-300 ${
       isOpen ? "translate-x-0" : "-translate-x-full"
-    } md:relative md:translate-x-0`}>
+    } md:translate-x-0`}>
       <div className="flex h-16 items-center justify-between px-4 border-b border-border">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-md bg-accent flex items-center justify-center">
@@ -63,7 +63,7 @@ export function Sidebar({ collapsed = false, onToggle }: SidebarProps) {
                 "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
                 isActive
                   ? "bg-accent/10 text-accent"
-                  : "text-muted hover:bg-background hover:text-text",
+                  : "text-gray-300 hover:bg-sidebar/50 hover:text-surface",
               ].join(" ")}
             >
               <Icon className="w-4 h-4 shrink-0" />

@@ -3,7 +3,7 @@
 import { createClient } from "@/lib/supabase/client"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
-import { ChevronDown, Copy } from "lucide-react"
+import { Copy } from "lucide-react"
 
 export function Topbar() {
   const supabase = createClient()
@@ -15,11 +15,6 @@ export function Topbar() {
       setUser(data.session?.user?.email ?? null)
     })
   }, [supabase])
-
-  async function signOut() {
-    await supabase.auth.signOut()
-    router.push("/login")
-  }
 
   return (
     <div className="flex h-16 items-center justify-between px-4 border-b border-border bg-surface">
@@ -37,15 +32,7 @@ export function Topbar() {
         >
           <Copy className="w-4 h-4" />
         </button>
-        <div className="flex items-center gap-2 pl-2 border-l border-border">
-          <span className="text-sm text-muted hidden sm:block">{user ?? "Admin"}</span>
-          <button
-            onClick={signOut}
-            className="flex items-center gap-1 px-3 py-1.5 text-sm font-medium text-muted hover:bg-background hover:text-text rounded-md transition-colors"
-          >
-            Sign out <ChevronDown className="w-3 h-3" />
-          </button>
-        </div>
+        <span className="text-sm text-muted hidden sm:block">{user ?? "Admin"}</span>
       </div>
     </div>
   )
